@@ -1,0 +1,91 @@
+.player-hand-container {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 100;
+  padding-bottom: 12px;
+  transition: var(--transition);
+}
+
+.player-hand-container.not-my-turn {
+  filter: brightness(0.7);
+}
+
+.player-hand-container.not-my-turn .hand-card-wrapper {
+  pointer-events: none;
+}
+
+.hand-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.sort-btn {
+  padding: 6px 14px;
+  background: rgba(19, 26, 43, 0.8);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-family: var(--font-family);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.sort-btn:hover {
+  background: var(--bg-surface-light);
+  color: var(--text-primary);
+  border-color: var(--accent-gold);
+}
+
+.card-count-badge {
+  padding: 4px 10px;
+  background: rgba(19, 26, 43, 0.8);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.hand-cards {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+  min-height: 140px;
+  padding: 0 40px;
+}
+
+.hand-card-wrapper {
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              z-index 0s;
+  transform-origin: center bottom;
+  margin: 0 -16px;
+}
+
+.hand-card-wrapper.can-play:hover {
+  z-index: 100 !important;
+}
+
+.hand-card-wrapper.can-play .playing-card.playable {
+  /* Gold glow for valid cards */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15),
+              0 0 12px rgba(251, 191, 36, 0.15);
+}
+
+.hand-card-wrapper.can-play:hover .playing-card.playable {
+  box-shadow: 0 12px 32px rgba(251, 191, 36, 0.35),
+              0 4px 12px rgba(0, 0, 0, 0.2),
+              0 0 20px rgba(251, 191, 36, 0.15);
+}

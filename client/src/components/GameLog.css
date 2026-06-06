@@ -1,0 +1,134 @@
+.game-log-panel {
+  display: flex;
+  flex-direction: column;
+  background: rgba(19, 26, 43, 0.7);
+  backdrop-filter: blur(12px);
+  border-left: 1px solid var(--border-color);
+  width: 300px;
+  height: 100%;
+  box-shadow: var(--shadow-lg);
+  z-index: 10;
+}
+
+.game-log-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.game-log-icon {
+  font-size: 1.25rem;
+}
+
+.game-log-header h2 {
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.game-log-entries {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+.game-log-entries::-webkit-scrollbar {
+  width: 6px;
+}
+
+.game-log-entries::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.game-log-entries::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+}
+
+.game-log-entries::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.empty-log-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* Entry Types styles */
+.log-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-family: var(--font-family);
+  animation: entry-fade-in 0.2s ease-out;
+}
+
+.log-time {
+  color: var(--text-muted);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.log-message {
+  font-weight: 500;
+}
+
+/* Specific log color coding */
+.log-play .log-message {
+  color: var(--text-primary);
+}
+
+.log-win .log-message {
+  color: var(--accent-gold);
+  font-weight: 700;
+}
+
+.log-cut .log-message {
+  color: var(--accent-cyan);
+  font-weight: 700;
+}
+
+.log-eliminate .log-message {
+  color: var(--accent-green);
+  font-weight: 700;
+}
+
+.log-system .log-message {
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.log-join .log-message {
+  color: var(--accent-purple);
+}
+
+.log-leave .log-message {
+  color: var(--accent-red);
+}
+
+@keyframes entry-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
